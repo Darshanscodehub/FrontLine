@@ -49,7 +49,7 @@ UserSchema.init({
         type: DataTypes.ENUM(
             "superAdmin",
             "companyAdmin",
-            "comapnyManager",
+            "companyManager",
             "companyAgent",
             "customer"
         ),

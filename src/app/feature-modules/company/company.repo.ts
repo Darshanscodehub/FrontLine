@@ -2,9 +2,9 @@ import type { Transaction } from "sequelize";
 import type { Company, CompanyAdminCreate } from "./company.types.js";
 import { companySchema } from "./company.schema.js";
 
-const createCompany = (company: Pick<Company, "name">, transaction?: Transaction) => companySchema.create(company);
+const createCompany = (company: Pick<Company, "name">, transaction?: Transaction) => companySchema.create(company, { transaction: transaction ?? null });
 
-const findOneCompany = (company: Partial<Company>) => companySchema.findOne({where: company})
+const findOneCompany = (company: Partial<Company>) => companySchema.findOne({ where: company })
 
 const findAllCompany = () => companySchema.findAll();
 
@@ -19,4 +19,3 @@ export default {
     updateCompany,
     deleteCompany
 }
-

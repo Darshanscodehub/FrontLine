@@ -11,6 +11,16 @@ export const ZCompanyAdminCreate = ZUser.omit({
     passwordVersion: true,
 })
 
+export const ZCompanyOnboardAdmin = ZCompanyAdminCreate.omit({
+    companyId: true,
+    role: true,
+})
+ 
+export const ZCompanyOnboard = z.object({
+    name: z.string().min(1, "Company name is required."),
+    admin: ZCompanyOnboardAdmin,
+})
+
 export const ZCompanyUpdate = z.object({
     id: z.uuid().optional(),
     name: z.string().optional()
@@ -18,3 +28,4 @@ export const ZCompanyUpdate = z.object({
 
 export type Company = z.infer<typeof ZCompany>
 export type CompanyAdminCreate = z.infer<typeof ZCompanyAdminCreate>
+export type CompanyOnboard = z.infer<typeof ZCompanyOnboard>
